@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es" class="h-full">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Chatbot IA con análisis de lenguaje natural avanzado">
+    <title>Chatbot IA - Análisis NLP</title>
+    
+    <!-- Using Tailwind CSS instead of custom fonts -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="app/globals.css">
+    
+    <!-- Updated favicon with modern design -->
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23059669'><path d='M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5'/></svg>">
+</head>
+<body class="h-full bg-background text-foreground">
+    <!-- Completely new layout with sidebar and modern grid structure -->
+    <div class="flex h-screen bg-gradient-to-br from-background to-muted">
+        <!-- Main Chat Area -->
+        <main class="flex-1 flex flex-col min-w-0">
+            <!-- Header -->
+            <header class="bg-primary text-primary-foreground p-6 shadow-lg">
+                <div class="flex items-center justify-between">
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 bg-primary-foreground/20 rounded-xl flex items-center justify-center backdrop-blur-sm">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div>
+                            <h1 class="text-2xl font-bold text-balance">Chatbot IA Avanzado</h1>
+                            <p class="text-primary-foreground/80 text-sm">Análisis de lenguaje natural con spaCy</p>
+                        </div>
+                    </div>
+                    <div class="flex items-center gap-2 text-sm">
+                        <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                        <span>En línea</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Chat Messages -->
+            <div class="flex-1 overflow-hidden bg-gradient-to-b from-background to-muted/30">
+                <div id="chatbox" class="h-full overflow-y-auto p-6 space-y-4" role="log" aria-live="polite" aria-label="Conversación del chat">
+                    <!-- Initial Bot Message -->
+                    <div class="flex gap-3 animate-in slide-in-from-left duration-500">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-foreground">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="flex-1 max-w-md">
+                            <div class="bg-card border border-border rounded-2xl rounded-tl-md p-4 shadow-sm">
+                                <p class="text-card-foreground text-pretty">¡Hola! 👋 Soy tu asistente de IA especializado en tecnología. Puedo ayudarte con información sobre laptops, smartphones, tablets y más. ¿En qué puedo ayudarte hoy?</p>
+                            </div>
+                            <time class="text-xs text-muted-foreground ml-4 mt-1 block">Ahora</time>
+                        </div>
+                    </div>
+
+                    <!-- Typing Indicator -->
+                    <div id="typing-indicator" class="flex gap-3 hidden">
+                        <div class="w-8 h-8 bg-primary rounded-lg flex items-center justify-center flex-shrink-0">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-primary-foreground">
+                                <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+                            </svg>
+                        </div>
+                        <div class="bg-card border border-border rounded-2xl rounded-tl-md p-4 shadow-sm">
+                            <div class="flex gap-1">
+                                <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce"></div>
+                                <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style="animation-delay: 0.1s"></div>
+                                <div class="w-2 h-2 bg-muted-foreground rounded-full animate-bounce" style="animation-delay: 0.2s"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Input Area -->
+            <div class="p-6 bg-background border-t border-border">
+                <form id="message-form" class="flex gap-3">
+                    <div class="flex-1 relative">
+                        <input 
+                            type="text" 
+                            id="user-input" 
+                            placeholder="Escribe tu pregunta sobre tecnología..."
+                            class="w-full px-4 py-3 bg-input border border-border rounded-xl focus:outline-none focus:ring-2 focus:ring-ring focus:border-transparent transition-all duration-200 text-foreground placeholder:text-muted-foreground"
+                            maxlength="500"
+                            autocomplete="off"
+                        >
+                    </div>
+                    <button 
+                        type="submit"
+                        id="send-btn"
+                        class="px-6 py-3 bg-primary text-primary-foreground rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-ring focus:ring-offset-2 transition-all duration-200 disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 font-medium"
+                        disabled
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="m3 3 3 9-3 9 19-9Z"/>
+                            <path d="m6 12h16"/>
+                        </svg>
+                        Enviar
+                    </button>
+                </form>
+            </div>
+        </main>
+
+        <!-- NLP Analysis Sidebar -->
+        <aside class="w-80 bg-sidebar border-l border-sidebar-border flex flex-col">
+            <!-- Sidebar Header -->
+            <div class="p-6 border-b border-sidebar-border">
+                <div class="flex items-center gap-3 mb-2">
+                    <div class="w-8 h-8 bg-sidebar-primary rounded-lg flex items-center justify-center">
+                        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-sidebar-primary-foreground">
+                            <path d="M9 12l2 2 4-4"/>
+                            <path d="M21 12c.552 0 1-.448 1-1V5c0-.552-.448-1-1-1H3c-.552 0-1 .448-1 1v6c0 .552.448 1 1 1h9l4 4V12z"/>
+                        </svg>
+                    </div>
+                    <h2 class="text-lg font-semibold text-sidebar-foreground">Análisis NLP</h2>
+                </div>
+                <p class="text-sm text-sidebar-foreground/70">Procesamiento inteligente en tiempo real</p>
+            </div>
+
+            <!-- Analysis Cards -->
+            <div class="flex-1 p-6 space-y-4 overflow-y-auto">
+                <!-- Tokens Card -->
+                <div class="bg-card border border-border rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-chart-1 rounded-md flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/>
+                                <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-card-foreground">Tokens</h3>
+                    </div>
+                    <div id="tokens" class="text-sm text-muted-foreground bg-muted rounded-lg p-3 min-h-[2.5rem] flex items-center">
+                        Esperando análisis...
+                    </div>
+                </div>
+
+                <!-- Lemmas Card -->
+                <div class="bg-card border border-border rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-chart-2 rounded-md flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                                <polyline points="14,2 14,8 20,8"/>
+                                <line x1="16" y1="13" x2="8" y2="13"/>
+                                <line x1="16" y1="17" x2="8" y2="17"/>
+                                <polyline points="10,9 9,9 8,9"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-card-foreground">Lemas</h3>
+                    </div>
+                    <div id="lemmas" class="text-sm text-muted-foreground bg-muted rounded-lg p-3 min-h-[2.5rem] flex items-center">
+                        Esperando análisis...
+                    </div>
+                </div>
+
+                <!-- POS Tags Card -->
+                <div class="bg-card border border-border rounded-xl p-4 shadow-sm">
+                    <div class="flex items-center gap-2 mb-3">
+                        <div class="w-6 h-6 bg-chart-3 rounded-md flex items-center justify-center">
+                            <svg xmlns="http://www.w3.org/2000/svg" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" class="text-white">
+                                <polyline points="16 18 22 12 16 6"/>
+                                <polyline points="8 6 2 12 8 18"/>
+                            </svg>
+                        </div>
+                        <h3 class="font-medium text-card-foreground">POS Tags</h3>
+                    </div>
+                    <div id="pos" class="text-sm text-muted-foreground bg-muted rounded-lg p-3 min-h-[2.5rem] flex items-center">
+                        Esperando análisis...
+                    </div>
+                </div>
+
+                <!-- Status Card -->
+                <div class="bg-gradient-to-r from-primary/10 to-accent/10 border border-primary/20 rounded-xl p-4">
+                    <div class="flex items-center gap-2 mb-2">
+                        <div class="w-2 h-2 bg-accent rounded-full animate-pulse"></div>
+                        <span class="text-sm font-medium text-foreground">Estado del Sistema</span>
+                    </div>
+                    <p class="text-xs text-muted-foreground">Conectado al servidor Flask</p>
+                    <p class="text-xs text-muted-foreground">Modelo spaCy: es_core_news_sm</p>
+                </div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Error Toast -->
+    <div id="error-container" class="fixed top-4 right-4 bg-destructive text-destructive-foreground px-4 py-3 rounded-lg shadow-lg hidden z-50">
+        <div class="flex items-center gap-2">
+            <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="15" y1="9" x2="9" y2="15"/>
+                <line x1="9" y1="9" x2="15" y2="15"/>
+            </svg>
+            <span id="error-message" class="text-sm"></span>
+            <button id="error-close" class="ml-2 text-destructive-foreground/80 hover:text-destructive-foreground">×</button>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay" class="fixed inset-0 bg-background/80 backdrop-blur-sm flex items-center justify-center z-50 hidden">
+        <div class="bg-card border border-border rounded-xl p-6 shadow-lg">
+            <div class="flex items-center gap-3">
+                <div class="w-6 h-6 border-2 border-primary border-t-transparent rounded-full animate-spin"></div>
+                <span class="text-card-foreground">Conectando con el servidor...</span>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
