@@ -44,16 +44,3 @@ Este proyecto implementa un chatbot que utiliza técnicas básicas de Procesamie
 1. **Tokenización**: División del texto en tokens (palabras)
 2. **Lematización**: Reducción de palabras a su forma base (lema)
 3. **POS Tagging**: Etiquetado gramatical de las palabras
-
-## Limitaciones
-
-- La lematización en español con NLTK tiene limitaciones ya que WordNet está optimizado para inglés
-- El chatbot tiene un conjunto limitado de respuestas predefinidas
-- El POS tagging puede ser menos preciso en español que en inglés
-
-## Posibles Mejoras
-
-- Implementar un modelo de lenguaje más avanzado
-- Mejorar la lematización para español
-- Añadir más funcionalidades y respuestas
-- Implementar aprendizaje para mejorar con el tiempo
